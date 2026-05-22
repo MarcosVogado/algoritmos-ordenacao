@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Algoritmos de Ordenação — Insertion Sort em Foco</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+
+<div class="presentation">
+    <div class="slides" id="slidesContainer">
+
+        <!-- ============================================================
+             SLIDE 1 — CAPA
+        ============================================================ -->
+        <section class="slide slide-cover" data-slide="1">
+            <div>
+                <span class="slide-eyebrow">Análise comparativa de algoritmos</span>
+            </div>
+            <h1 class="slide-title">Algoritmos de<br>Ordenação</h1>
+            <p class="subtitle">
+                Funcionamento, complexidade e desempenho — com foco no <em>Insertion Sort</em>
+                e comparação com o <em>Bubble Sort</em>.
+            </p>
+            <div class="cover-meta">
+                <span>11 algoritmos analisados</span>
+                <span>•</span>
+                <span>Demonstração interativa</span>
+                <span>•</span>
+                <span>Java + JavaScript</span>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             SLIDE 2 — CONCEITO DO INSERTION SORT
+        ============================================================ -->
+        <section class="slide" data-slide="2">
+            <span class="slide-eyebrow">Algoritmo principal</span>
+            <h2 class="slide-title">Insertion Sort — Ordenação por Inserção</h2>
+
+            <p class="lead">
+                É um algoritmo simples e eficiente para listas pequenas ou quase ordenadas.
+                A ideia: percorrer a lista da esquerda para a direita e, a cada novo elemento,
+                <strong>inseri-lo na posição correta</strong> dentro da porção já ordenada.
+            </p>
+
+            <div class="grid grid-3">
+                <div class="card card-accent">
+                    <div class="card-title">Estratégia</div>
+                    <p style="color: var(--text); margin-top: 4px;">Dividir a lista em uma parte ordenada (à esquerda) e uma não ordenada (à direita).</p>
+                </div>
+                <div class="card card-accent">
+                    <div class="card-title">Operação principal</div>
+                    <p style="color: var(--text); margin-top: 4px;">Comparar e deslocar elementos maiores para a direita até encontrar a posição correta.</p>
+                </div>
+                <div class="card card-accent">
+                    <div class="card-title">Análoga humana</div>
+                    <p style="color: var(--text); margin-top: 4px;">Organizar cartas na mão: pega-se uma carta nova e encaixa entre as já ordenadas.</p>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 12px;">Pseudocódigo</h3>
+<pre><code class="language-java">// Implementação em Java
+public static void insertionSort(int[] lista) {
+    for (int i = 1; i &lt; lista.length; i++) {
+        int chave = lista[i];
+        int j = i - 1;
+
+        // Desloca elementos maiores que 'chave' para a direita
+        while (j &gt;= 0 &amp;&amp; lista[j] &gt; chave) {
+            lista[j + 1] = lista[j];
+            j--;
+        }
+        lista[j + 1] = chave; // Insere a chave na posição correta
+    }
+}</code></pre>
+        </section>
+
+        <!-- ============================================================
+             SLIDE 3 — FUNCIONAMENTO PASSO A PASSO
+        ============================================================ -->
+        <section class="slide" data-slide="3">
+            <span class="slide-eyebrow">Como funciona</span>
+            <h2 class="slide-title">Passo a passo com <code>[5, 2, 4, 6, 1, 3]</code></h2>
+
+            <p>Acompanhe cada iteração. A região <span class="text-ok">verde</span> está ordenada, o elemento <span class="text-accent">azul</span> é a chave atual, <span class="text-warn">laranja</span> indica a comparação.</p>
+
+            <div class="step-grid" id="insertionStepDemo">
+                <!-- Preenchido por JS -->
+            </div>
+
+            <div class="grid grid-2" style="margin-top: 12px;">
+                <div class="card">
+                    <div class="card-title">Estado inicial</div>
+                    <p style="color: var(--text);">O primeiro elemento é considerado já ordenado (porção de tamanho 1).</p>
+                </div>
+                <div class="card">
+                    <div class="card-title">A cada iteração</div>
+                    <p style="color: var(--text);">A região ordenada cresce 1 posição. Em <em>n-1</em> iterações, toda a lista está ordenada.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             SLIDE 4 — COMPLEXIDADE BIG O
+        ============================================================ -->
+        <section class="slide" data-slide="4">
+            <span class="slide-eyebrow">Análise teórica</span>
+            <h2 class="slide-title">Complexidade — Notação Big O</h2>
+
+            <div class="grid grid-3">
+                <div class="card card-ok">
+                    <div class="card-title">Melhor caso</div>
+                    <div class="card-value">O(n)</div>
+                    <p style="margin-top: 8px;">Lista já ordenada — apenas <strong>n-1</strong> comparações, zero trocas.</p>
+                </div>
+                <div class="card card-accent">
+                    <div class="card-title">Caso médio</div>
+                    <div class="card-value">O(n²)</div>
+                    <p style="margin-top: 8px;">Entrada aleatória — aproximadamente <strong>n²/4</strong> comparações.</p>
+                </div>
+                <div class="card card-warn">
+                    <div class="card-title">Pior caso</div>
+                    <div class="card-value">O(n²)</div>
+                    <p style="margin-top: 8px;">Lista em ordem inversa — máximo de <strong>n(n-1)/2</strong> operações.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-2" style="margin-top: 12px;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Métrica</th>
+                            <th>Valor</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Complexidade de tempo (melhor)</td><td><code>O(n)</code></td></tr>
+                        <tr><td>Complexidade de tempo (médio/pior)</td><td><code>O(n²)</code></td></tr>
+                        <tr><td>Complexidade de espaço</td><td><code>O(1)</code> — in-place</td></tr>
+                        <tr><td>Estabilidade</td><td><span class="badge badge-ok">Estável</span></td></tr>
+                        <tr><td>Comportamento</td><td><span class="badge">Adaptativo</span></td></tr>
+                    </tbody>
+                </table>
+
+                <div class="chart-container" style="min-height: 280px;">
+                    <canvas id="complexityChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             SLIDE 5 — VANTAGENS E DESVANTAGENS
+        ============================================================ -->
+        <section class="slide" data-slide="5">
+            <span class="slide-eyebrow">Quando usar</span>
+            <h2 class="slide-title">Vantagens, desvantagens e casos de uso</h2>
+
+            <div class="compare-grid">
+                <div class="compare-col">
+                    <h3 style="color: var(--ok);">Vantagens</h3>
+                    <ul>
+                        <li><strong>Simples de implementar</strong> — poucas linhas, fácil de depurar.</li>
+                        <li><strong>Eficiente em listas pequenas</strong> ou quase ordenadas (próximo de O(n)).</li>
+                        <li><strong>In-place</strong> — não requer memória extra (O(1) de espaço).</li>
+                        <li><strong>Estável</strong> — preserva a ordem relativa de elementos iguais.</li>
+                        <li><strong>Adaptativo</strong> — performance melhora conforme a entrada já está ordenada.</li>
+                        <li><strong>Online</strong> — pode ordenar uma lista enquanto ela é recebida.</li>
+                    </ul>
+                </div>
+                <div class="compare-col">
+                    <h3 style="color: var(--bad);">Desvantagens</h3>
+                    <ul>
+                        <li><strong>O(n²) no pior caso</strong> — impraticável para grandes volumes.</li>
+                        <li><strong>Muitas operações de deslocamento</strong> em listas grandes.</li>
+                        <li><strong>Performance inferior</strong> a Quick/Merge/Heap Sort em entradas grandes.</li>
+                        <li><strong>Cada inserção</strong> pode exigir mover muitos elementos.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 8px;">Casos de uso recomendados</h3>
+            <div class="grid grid-3">
+                <div class="card">
+                    <div class="card-title">Listas pequenas</div>
+                    <p>Conjuntos com até ~50 elementos — supera algoritmos mais complexos pelo baixo overhead.</p>
+                </div>
+                <div class="card">
+                    <div class="card-title">Algoritmos híbridos</div>
+                    <p>Usado por Timsort e Introsort como passo final em subarrays pequenos.</p>
+                </div>
+                <div class="card">
+                    <div class="card-title">Dados quase ordenados</div>
+                    <p>Em listas com poucos elementos fora do lugar, opera em tempo praticamente linear.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             SLIDE 6 — DEMONSTRAÇÃO PRÁTICA INTERATIVA
+        ============================================================ -->
+        <section class="slide" data-slide="6">
+            <span class="slide-eyebrow">Mão na massa</span>
+            <h2 class="slide-title">Demonstração interativa</h2>
+
+            <p>Escolha o algoritmo, gere ou insira números, e acompanhe a execução visual em tempo real. Os 11 algoritmos da demanda estão disponíveis.</p>
+
+            <div class="viz">
+                <div class="viz-controls">
+                    <label>Algoritmo
+                        <select id="algoSelect">
+                            <option value="insertion" selected>Insertion Sort</option>
+                            <option value="bubble">Bubble Sort</option>
+                            <option value="selection">Selection Sort</option>
+                            <option value="comb">Comb Sort</option>
+                            <option value="shell">Shell Sort</option>
+                            <option value="quick">Quick Sort</option>
+                            <option value="merge">Merge Sort</option>
+                            <option value="heap">Heap Sort</option>
+                            <option value="radix">Radix Sort</option>
+                            <option value="counting">Counting Sort</option>
+                            <option value="bucket">Bucket Sort</option>
+                        </select>
+                    </label>
+
+                    <label>Tamanho
+                        <input type="number" id="sizeInput" min="5" max="100" value="30">
+                    </label>
+
+                    <label>Velocidade
+                        <input type="range" id="speedInput" min="1" max="100" value="60">
+                    </label>
+
+                    <button id="btnRandom" class="btn">Gerar aleatórios</button>
+                    <button id="btnDemanda" class="btn">Lista da demanda</button>
+
+                    <label style="margin-left: auto;">Manual
+                        <input type="text" id="manualInput" placeholder="ex: 5, 2, 8, 1, 9">
+                    </label>
+                    <button id="btnApplyManual" class="btn">Aplicar</button>
+                </div>
+
+                <div class="viz-bars" id="vizBars"></div>
+
+                <div class="viz-legend">
+                    <span class="viz-legend-item"><span class="viz-legend-swatch" style="background: var(--accent);"></span> Normal</span>
+                    <span class="viz-legend-item"><span class="viz-legend-swatch" style="background: var(--warn);"></span> Comparação</span>
+                    <span class="viz-legend-item"><span class="viz-legend-swatch" style="background: var(--swap);"></span> Troca</span>
+                    <span class="viz-legend-item"><span class="viz-legend-swatch" style="background: var(--pivot);"></span> Pivot/Key</span>
+                    <span class="viz-legend-item"><span class="viz-legend-swatch" style="background: var(--ok);"></span> Ordenado</span>
+                </div>
+
+                <div class="viz-stats">
+                    <div class="viz-stat">
+                        <div class="viz-stat-label">Comparações</div>
+                        <div class="viz-stat-value" id="statComparisons">0</div>
+                    </div>
+                    <div class="viz-stat">
+                        <div class="viz-stat-label">Trocas</div>
+                        <div class="viz-stat-value" id="statSwaps">0</div>
+                    </div>
+                    <div class="viz-stat">
+                        <div class="viz-stat-label">Acessos</div>
+                        <div class="viz-stat-value" id="statAccesses">0</div>
+                    </div>
+                    <div class="viz-stat">
+                        <div class="viz-stat-label">Tempo</div>
+                        <div class="viz-stat-value" id="statTime">0 ms</div>
+                    </div>
+                </div>
+
+                <div class="viz-controls">
+                    <button id="btnPlay" class="btn btn-primary">▶ Iniciar</button>
+                    <button id="btnPause" class="btn" disabled>⏸ Pausar</button>
+                    <button id="btnStep" class="btn">→ Passo</button>
+                    <button id="btnReset" class="btn btn-ghost">↺ Reiniciar</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             SLIDE 7 — INTRODUÇÃO AO BUBBLE SORT
+        ============================================================ -->
+        <section class="slide" data-slide="7">
+            <span class="slide-eyebrow">Algoritmo secundário</span>
+            <h2 class="slide-title">Bubble Sort — Ordenação por Flutuação</h2>
+
+            <p class="lead">
+                Percorre a lista repetidamente, comparando <strong>pares adjacentes</strong> e
+                trocando-os se estiverem fora de ordem. A cada passada, o maior elemento
+                "flutua" até o final — daí o nome.
+            </p>
+
+            <div class="grid grid-2">
+                <div>
+                    <h3>Características</h3>
+                    <ul>
+                        <li><strong>Comparações entre vizinhos</strong> — sempre <code>lista[i]</code> com <code>lista[i+1]</code>.</li>
+                        <li><strong>Múltiplas passadas</strong> — repete até nenhuma troca ser necessária.</li>
+                        <li><strong>Otimização possível</strong> — flag de "houve troca?" detecta lista ordenada.</li>
+                        <li><strong>Mais didático que prático</strong> — usado principalmente para ensino.</li>
+                    </ul>
+                </div>
+<pre><code class="language-java">public static void bubbleSort(int[] lista) {
+    int n = lista.length;
+    boolean trocou;
+
+    for (int i = 0; i &lt; n - 1; i++) {
+        trocou = false;
+        for (int j = 0; j &lt; n - i - 1; j++) {
+            if (lista[j] &gt; lista[j + 1]) {
+                // Troca
+                int tmp = lista[j];
+                lista[j] = lista[j + 1];
+                lista[j + 1] = tmp;
+                trocou = true;
+            }
+        }
+        if (!trocou) break; // Já está ordenado
+    }
+}</code></pre>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             SLIDE 8 — COMPARAÇÃO INSERTION vs BUBBLE
+        ============================================================ -->
+        <section class="slide" data-slide="8">
+            <span class="slide-eyebrow">Comparação direta</span>
+            <h2 class="slide-title">Insertion Sort vs. Bubble Sort</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Critério</th>
+                        <th style="color: var(--accent);">Insertion Sort</th>
+                        <th style="color: var(--warn);">Bubble Sort</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Melhor caso</td><td><code>O(n)</code></td><td><code>O(n)</code> (com flag)</td></tr>
+                    <tr><td>Caso médio</td><td><code>O(n²)</code></td><td><code>O(n²)</code></td></tr>
+                    <tr><td>Pior caso</td><td><code>O(n²)</code></td><td><code>O(n²)</code></td></tr>
+                    <tr><td>Espaço</td><td><code>O(1)</code></td><td><code>O(1)</code></td></tr>
+                    <tr><td>Estabilidade</td><td><span class="badge badge-ok">Estável</span></td><td><span class="badge badge-ok">Estável</span></td></tr>
+                    <tr><td>Operação dominante</td><td>Deslocamento</td><td>Troca de pares</td></tr>
+                    <tr><td>Nº médio de trocas</td><td>Menor</td><td>Maior</td></tr>
+                    <tr><td>Quase ordenado</td><td><span class="badge badge-ok">Muito eficiente</span></td><td><span class="badge">Eficiente (com flag)</span></td></tr>
+                    <tr><td>Uso prático</td><td>Híbrido (Timsort), pequenos arrays</td><td>Principalmente didático</td></tr>
+                </tbody>
+            </table>
+
+            <div class="grid grid-2">
+                <div class="card card-accent">
+                    <h3>Diferença essencial</h3>
+                    <p style="color: var(--text);">
+                        O <strong>Insertion Sort</strong> realiza <em>deslocamentos</em> (move 1 elemento por vez para o lado correto).
+                        O <strong>Bubble Sort</strong> realiza <em>trocas</em> entre vizinhos a cada comparação fora de ordem.
+                    </p>
+                </div>
+                <div class="card card-warn">
+                    <h3>Eficiência relativa</h3>
+                    <p style="color: var(--text);">
+                        Embora ambos sejam O(n²), o Insertion Sort costuma ser <strong>~2x mais rápido</strong> na prática
+                        por executar menos atribuições (deslocamento é mais barato que troca).
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             SLIDE 9 — RESULTADOS DE DESEMPENHO (11 ALGORITMOS)
+        ============================================================ -->
+        <section class="slide" data-slide="9">
+            <span class="slide-eyebrow">Benchmark real</span>
+            <h2 class="slide-title">Resultados de desempenho — 11 algoritmos</h2>
+
+            <p>Tempos medidos executando cada algoritmo sobre a <strong>mesma lista de 100 números</strong> fornecida pela demanda. Clique em <em>Executar benchmark</em> para rodar novamente no seu navegador.</p>
+
+            <div class="flex gap-12 items-center">
+                <button id="btnBenchmark" class="btn btn-primary">▶ Executar benchmark</button>
+                <span class="text-dim mono" id="benchmarkStatus">Aguardando execução…</span>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="benchmarkChart"></canvas>
+            </div>
+
+            <div class="grid grid-2">
+                <div>
+                    <h3>Lista original (100 números)</h3>
+                    <div class="number-list" id="listaOriginal"></div>
+                </div>
+                <div>
+                    <h3>Lista ordenada</h3>
+                    <div class="number-list" id="listaOrdenada"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             SLIDE 10 — CONCLUSÃO
+        ============================================================ -->
+        <section class="slide" data-slide="10">
+            <span class="slide-eyebrow">Conclusão</span>
+            <h2 class="slide-title">Síntese e considerações finais</h2>
+
+            <div class="grid grid-2">
+                <div class="card card-accent">
+                    <h3>Sobre o Insertion Sort</h3>
+                    <p style="color: var(--text);">
+                        É um dos algoritmos quadráticos mais eficientes na prática. Sua simplicidade,
+                        natureza adaptativa e baixa constante o tornam preferível ao Bubble Sort
+                        e ideal como passo final em algoritmos híbridos.
+                    </p>
+                </div>
+                <div class="card card-warn">
+                    <h3>Sobre o Bubble Sort</h3>
+                    <p style="color: var(--text);">
+                        Mais didático que prático. Sua estrutura simples ajuda a entender comparações
+                        e trocas, mas perde em desempenho para o Insertion Sort em quase todos os cenários.
+                    </p>
+                </div>
+            </div>
+
+            <h3>Quando escolher cada algoritmo?</h3>
+            <table>
+                <thead>
+                    <tr><th>Cenário</th><th>Recomendação</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Conjuntos pequenos (n &lt; 50)</td><td><strong>Insertion Sort</strong> — overhead mínimo</td></tr>
+                    <tr><td>Dados quase ordenados</td><td><strong>Insertion Sort</strong> — aproxima de O(n)</td></tr>
+                    <tr><td>Conjuntos grandes (n &gt; 10⁴)</td><td><strong>Quick / Merge / Heap Sort</strong> — O(n log n)</td></tr>
+                    <tr><td>Inteiros em faixa limitada</td><td><strong>Counting / Radix Sort</strong> — O(n + k)</td></tr>
+                    <tr><td>Memória extremamente limitada</td><td><strong>Heap Sort</strong> — in-place e O(n log n)</td></tr>
+                    <tr><td>Estabilidade obrigatória</td><td><strong>Merge / Insertion Sort</strong></td></tr>
+                    <tr><td>Ensino e didática</td><td><strong>Bubble Sort</strong> — visualmente intuitivo</td></tr>
+                </tbody>
+            </table>
+
+            <div class="card" style="text-align: center; margin-top: 12px;">
+                <p class="lead" style="margin: 0;">
+                    <strong>Não existe algoritmo perfeito.</strong> A escolha depende do tamanho da entrada,
+                    da distribuição dos dados, das restrições de memória e da necessidade de estabilidade.
+                </p>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Navegação -->
+    <nav class="nav">
+        <button class="nav-btn" id="btnPrev" title="Anterior (←)">‹</button>
+        <div class="nav-dots" id="navDots"></div>
+        <span class="nav-counter" id="navCounter">1 / 10</span>
+        <button class="nav-btn" id="btnNext" title="Próximo (→)">›</button>
+    </nav>
+</div>
+
+<!-- Bibliotecas externas -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-java.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+<!-- Scripts da apresentação -->
+<script src="js/algorithms.js"></script>
+<script src="js/visualizer.js"></script>
+<script src="js/benchmark.js"></script>
+<script src="js/main.js"></script>
+
+</body>
+</html>
